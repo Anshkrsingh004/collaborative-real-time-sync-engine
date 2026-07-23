@@ -1,0 +1,17 @@
+# Render deployment (Docker). Deploy free from the dashboard or Blueprint.
+# NOTE: Render's free web tier has an ephemeral filesystem — documents reset on
+# restart/redeploy. For durable free hosting use Fly.io with a volume (fly.toml),
+# or attach a paid Render disk / managed database.
+services:
+  - type: web
+    name: syncforge-collab
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: CLIENT_DIR
+        value: /app/packages/client/dist
+      - key: DATA_DIR
+        value: /tmp/data

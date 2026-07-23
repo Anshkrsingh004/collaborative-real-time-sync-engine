@@ -1,0 +1,27 @@
+{
+  "name": "collab-sync-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Collaborative Real-Time Sync Engine — multiplayer coding backend using Operational Transformation over WebSockets",
+  "type": "module",
+  "workspaces": [
+    "packages/ot-core",
+    "packages/protocol",
+    "packages/server",
+    "packages/client"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:ot": "npm run test --workspace @collab/ot-core",
+    "dev:server": "npm run dev --workspace @collab/server",
+    "dev:client": "npm run dev --workspace @collab/client"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

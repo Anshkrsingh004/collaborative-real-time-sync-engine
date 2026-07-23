@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SyncForge · Collaborative Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">
+            <span class="brand-glyph">⟡</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">SyncForge</span>
+            <span class="brand-sub">Collaborative Real-Time Sync Engine</span>
+          </div>
+        </div>
+
+        <div class="room-pill">
+          <span class="room-icon">#</span>
+          <span id="room-name" class="room-name">demo</span>
+        </div>
+
+        <div class="topbar-right">
+          <div id="peers" class="peers" title="Everyone in this room"></div>
+          <div id="status" class="status status--connecting">
+            <span class="status-dot"></span>
+            <span id="status-text" class="status-text">Connecting…</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="stage">
+        <div id="editor" class="editor"></div>
+      </main>
+
+      <footer class="statusbar">
+        <div class="statusbar-left">
+          <span class="stat">
+            <span class="stat-label">SYNC</span>
+            <span id="sync-state" class="stat-value">synchronized</span>
+          </span>
+          <span class="stat">
+            <span class="stat-label">REV</span>
+            <span id="revision" class="stat-value">0</span>
+          </span>
+          <span class="stat">
+            <span class="stat-label">YOU</span>
+            <span id="me" class="stat-value">—</span>
+          </span>
+        </div>
+        <div class="statusbar-right">
+          <span class="hint">
+            Open this URL in a second window to collaborate — edits sync instantly.
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
